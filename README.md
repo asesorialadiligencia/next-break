@@ -2,6 +2,8 @@
 
 **Whose break is it?** In a bluegrass jam the solo, the "break", travels round the circle. Next Break puts a phone in front of every picker. They all show the same bar at the same moment, each in the shapes its owner's hands know, and the phone of whoever solos next fills up with yellow over four bars.
 
+**Live:** https://next-break.amplify.app (built for the AWS Amplify your Ideas Competition)
+
 No account. Scan the code, say what you play, sit down. On your own? Sit in with the house band.
 
 ## The idea worth stealing

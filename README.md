@@ -16,6 +16,19 @@ No account. Scan the code, say what you play, sit down. On your own? Sit in with
 
 Clocks are lined up with the database's, by asking the time six times and trusting the fastest answer ([`src/clock.ts`](src/clock.ts)).
 
+## Built with the AWS Amplify skill (AWS Agent Toolkit)
+
+The `aws-amplify` skill (version v3) was installed on the build machine with AWS CLI 2.44.9 on 27 December 2026 at 17:35 UTC, two minutes before the first database migration was created (17:37 UTC, see the file name in `migrations/`). This listing was taken from that machine on 29 December:
+
+```text
+$ ls -l --time-style=full-iso ~/.claude/skills/aws-amplify/
+-rw-r--r-- 1 root root    18 2026-12-27 17:35:39 +0000 .aws-skill-metadata    {"version": "v3"}
+-rw-r--r-- 1 root root 11652 2026-12-27 17:35:39 +0000 SKILL.md
+drwxr-xr-x 2 root root  4096 2026-12-27 17:35:39 +0000 references
+```
+
+How it was used: the app was reviewed against the skill's Gen 3 rules (`amplify.jsonc`, schema as files in `migrations/`, only the publishable key in the browser) and deployed following its deployment guide, preview first and then production. One deliberate difference: the tables live in a private schema reached only through checked SQL functions, because there are no user accounts.
+
 ## What is where
 
 | File | What it does |

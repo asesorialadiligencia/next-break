@@ -1,0 +1,110 @@
+/* Three inks on one stock, like a show poster. The colour IS the message: green, you are
+   backing somebody up; yellow rising, get ready; all yellow, go; red, everybody. */
+:root {
+  --spruce: #123528; --deep: #0b241b; --straw: #f4e8c6; --marigold: #f6b01e; --barn: #c63a22; --black: #14120c;
+  --wood: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --text: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { background: var(--spruce); color: var(--straw); font: 400 1.0625rem/1.5 var(--text); -webkit-text-size-adjust: 100% }
+body, #app { min-height: 100dvh }
+h1, h2, .wood { font-family: var(--wood); font-weight: 900; line-height: .9; letter-spacing: -.005em; text-wrap: balance }
+h2 { font-size: 1.9rem }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer; border: 0; background: none; touch-action: manipulation }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+.wrap { max-width: 68rem; margin: 0 auto; padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem 3rem }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.4rem; border-radius: .4rem; font-weight: 650; background: var(--marigold); color: var(--black); text-decoration: none }
+.btn:hover { background: #ffc241 }
+.btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor }
+.btn.line:hover { background: rgb(244 232 198 / .1) }
+.btn:disabled { opacity: .5; cursor: default }
+.link { padding: .7rem 0; text-decoration: underline; text-underline-offset: .25em }
+label { display: block; font-weight: 600 }
+input, select { display: block; width: 100%; min-height: 3.25rem; margin-top: .35rem; padding: .5rem .8rem; border: 2px solid rgb(244 232 198 / .45); border-radius: .4rem; background: var(--deep); font-size: 1.0625rem }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--straw) 50%), linear-gradient(-45deg, transparent 50%, var(--straw) 50%); background-size: 8px 8px; background-position: right 20px center, right 12px center; background-repeat: no-repeat; padding-right: 2.5rem }
+input:focus, select:focus { border-color: var(--marigold); outline: none }
+#say { position: fixed; inset: auto 1rem max(1rem, env(safe-area-inset-bottom)); max-width: 30rem; margin: auto; z-index: 9; pointer-events: none }
+#say:not(:empty) { padding: .9rem 1.1rem; border-radius: .4rem; background: var(--straw); color: var(--black); font-weight: 600 }
+
+/* The circle */
+.ring { display: block; width: 100%; height: auto; overflow: visible }
+.ring .seat { fill: var(--deep); stroke: var(--straw); stroke-width: 2; transition: fill .2s }
+.ring .next .seat { stroke: var(--marigold); stroke-width: 5 }
+.ring .on .seat { fill: var(--marigold); stroke: var(--marigold) }
+.ring .me .seat { stroke-dasharray: none; stroke-width: 5 }
+.ring text { font: 700 15px var(--text); fill: var(--straw); text-anchor: middle }
+.ring .on .in { fill: var(--black) }
+.play .ring text { fill: currentColor }
+.play .ring .in { fill: var(--straw) }
+.play .ring .on .in { fill: var(--black) }
+.play[data-s=mine] .ring .on .seat { fill: var(--black); stroke: var(--black) }
+.play[data-s=mine] .ring .on .in { fill: var(--marigold) }
+.play[data-s=mine] .ring .next .seat { stroke: var(--straw) }
+.ink { transition: color .15s }
+.ring .in { font: 900 24px var(--wood) }
+.ring .mid { font: 900 58px var(--wood) }
+
+/* Front page */
+.front { display: grid; gap: 2rem 4rem; align-items: center }
+.front h1 { font-size: clamp(3.6rem, 17vw, 8rem); text-transform: uppercase }
+.front .lede { margin: 1.1rem 0 1.6rem; font-size: 1.2rem; max-width: 33rem }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center }
+.steps { display: grid; gap: 1.75rem 2.5rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid rgb(244 232 198 / .3) }
+.steps h2 { margin-bottom: .5rem }
+.foot { margin-top: 3rem; font-size: .95rem; opacity: .85; max-width: 46rem }
+@media (min-width: 48rem) { .front { grid-template-columns: 1.15fr 1fr; min-height: 78dvh } .front h1 { font-size: clamp(5rem, 10.5vw, 9rem) } .steps { grid-template-columns: repeat(3, 1fr) } }
+
+/* Forms and lobby */
+.form { max-width: 27rem; margin: 0 auto; display: grid; gap: 1.1rem }
+.form h1, .lobby h1 { font-size: 3.2rem }
+.pickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; border: 0; padding: 0 }
+.pickers legend { font-weight: 600; margin-bottom: .35rem }
+.pickers label { position: relative; display: grid; place-items: center; min-height: 3.25rem; border-radius: .4rem; background: var(--deep); box-shadow: inset 0 0 0 2px rgb(244 232 198 / .45); cursor: pointer }
+.pickers input { position: absolute; opacity: 0; inset: 0; margin: 0; min-height: 0; height: 100% }
+.pickers label:has(:checked) { background: var(--marigold); color: var(--black); box-shadow: none }
+.pickers label:has(:focus-visible) { outline: 3px solid var(--straw); outline-offset: 2px }
+#code { font: 900 2.4rem/1 var(--wood); letter-spacing: .12em; text-transform: uppercase; text-align: center }
+.lobby { display: grid; gap: 2rem 3.5rem }
+.lobby > h1 { grid-column: 1 / -1 }
+.lobby section { min-width: 0; display: grid; gap: 1.1rem; align-content: start }
+.invite { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.1rem; align-items: center }
+.invite svg { width: 100%; height: auto; display: block; border-radius: .4rem }
+.invite b { display: block; font: 900 3rem/1 var(--wood); letter-spacing: .06em }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem }
+.chart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; font: 800 1.35rem/1 var(--wood) }
+.chart span { display: flex; justify-content: center; gap: .5em; padding: .55rem .2rem; background: rgb(0 0 0 / .22); border-radius: 3px }
+.chart .part { margin-top: .5rem }
+.chart .now { background: currentColor }
+.chart .now i { color: var(--bg) }
+.chart i { font-style: normal }
+.note { font-size: .95rem; opacity: .88 }
+@media (max-width: 55.99rem) { .lobby.net section:last-child { order: -1 } .lobby > h1 { order: -2 } .lobby.net .ring { max-width: 19rem; margin: auto } }
+@media (min-width: 56rem) { .lobby { grid-template-columns: 1fr 1fr } }
+
+/* Playing: the whole phone is the signal */
+.play { --bg: var(--spruce); --up: 0; position: relative; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); color: var(--straw); padding: max(.8rem, env(safe-area-inset-top)) 1.1rem max(1rem, env(safe-area-inset-bottom)); overflow: hidden; isolation: isolate }
+.play::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--marigold); transform-origin: bottom; transform: scaleY(var(--up)) }
+.play[data-s=mine] { --bg: var(--marigold); color: var(--black) }
+.play[data-s=all] { --bg: var(--barn); color: #fff }
+.play header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; font-weight: 600 }
+.play .big { display: grid; align-content: center; justify-items: center; gap: .6rem; text-align: center; min-width: 0 }
+.play .who { font-size: clamp(2rem, 9vw, 3.6rem); min-height: 1.8em; display: grid; place-items: center }
+.play .chord { font: 900 clamp(8.5rem, 46vw, 20rem)/.8 var(--wood); font-variant-numeric: tabular-nums }
+.play .chord.long { font-size: clamp(6rem, 33vw, 15rem) }
+.play .then { font-weight: 600; font-size: 1.15rem }
+.beats { display: flex; gap: .6rem }
+.beats i { width: 1rem; height: 1rem; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor }
+.beats i.on { background: currentColor }
+.play .ring { width: min(62vw, 17rem) }
+.play .side { display: grid; gap: 1rem; justify-items: center; min-width: 0 }
+.play .chart { width: 100%; max-width: 26rem }
+.play .bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .7rem; margin-top: 1rem }
+.play .bar .btn { white-space: nowrap; padding-inline: .6rem; background: var(--black); color: var(--straw); min-height: 3.75rem }
+.play .bar .btn.line { background: none; color: inherit }
+.play select { width: auto; min-height: 2.75rem; margin: 0; padding: .3rem 2.3rem .3rem .7rem; background-color: var(--deep); color: var(--straw) }
+@media (max-width: 47.99rem) { .play .chart { display: none } .play .side { order: -1 } .play .ring { width: min(78vw, 36dvh) } .play .chord { font-size: min(46vw, 24dvh) } .play .chord.long { font-size: min(33vw, 18dvh) } }
+@media (min-width: 48rem) { .play .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center } .play .ring { width: min(26rem, 46dvh) } .play .chord { font-size: min(24vw, 46dvh) } .play .chord.long { font-size: min(18vw, 36dvh) } .play .bar { max-width: 40rem; width: 100%; margin-inline: auto } }
+.stage { display: grid; align-content: space-evenly; min-height: 0 }
+@media (prefers-reduced-motion: no-preference) { .rise { transition: transform .12s linear } }
